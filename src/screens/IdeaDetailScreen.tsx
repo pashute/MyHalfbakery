@@ -10,7 +10,7 @@ import {
   Image,
 } from 'react-native';
 import { useApp } from '../context/AppContext';
-import { CATEGORIES, getUserById } from '../data/mockData';
+import { CATEGORIES } from '../data/mockData';
 import { IdeaLabel, Feeling } from '../types';
 
 interface Props {

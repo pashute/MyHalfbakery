@@ -27,7 +27,9 @@ const IdeaCard: React.FC<Props> = ({ idea, onPress }) => {
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.8}>
       <View style={styles.headerRow}>
         <Text style={styles.category}>{category?.name ?? ''}</Text>
-        <Text style={styles.votes}>▲ {idea.votes}</Text>
+        <Text style={idea.votes >= 0 ? styles.votes : styles.votesNeg}>
+          {idea.votes >= 0 ? '▲' : '▼'} {Math.abs(idea.votes)}
+        </Text>
       </View>
       <Text style={styles.title} numberOfLines={2}>{idea.title}</Text>
       <Text style={styles.description} numberOfLines={2}>{idea.description}</Text>
@@ -59,6 +61,7 @@ const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 },
   category: { fontSize: 12, color: '#c07000', fontWeight: '500' },
   votes: { fontSize: 13, fontWeight: '600', color: '#4a3000' },
+  votesNeg: { fontSize: 13, fontWeight: '600', color: '#c0392b' },
   title: { fontSize: 16, fontWeight: '700', color: '#2a1800', marginBottom: 4 },
   description: { fontSize: 13, color: '#5a4020', marginBottom: 8 },
   footer: { flexDirection: 'row', alignItems: 'center', gap: 10 },

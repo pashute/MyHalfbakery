@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
 import { useApp } from '../context/AppContext';
-import { CATEGORIES } from '../data/mockData';
 import { IdeaSortOrder, UserView, Idea } from '../types';
 import IdeaCard from '../components/IdeaCard';
 
