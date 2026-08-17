@@ -1,3 +1,6 @@
+// Filename: BrowseScreen.tsx
+// Version: 0.2.0
+// Browse screen: filter ideas by category/subcategory with loading/empty state
 import React, { useState } from 'react';
 import {
   View,
@@ -6,6 +9,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   ScrollView,
+  ActivityIndicator,
 } from 'react-native';
 import { CATEGORIES } from '../data/mockData';
 import { useApp } from '../context/AppContext';
@@ -17,7 +21,7 @@ interface Props {
 }
 
 const BrowseScreen: React.FC<Props> = ({ navigation }) => {
-  const { ideas } = useApp();
+  const { ideas, isLoadingIdeas } = useApp();
   const [selectedCat, setSelectedCat] = useState<string | null>(null);
   const [selectedSub, setSelectedSub] = useState<string | null>(null);
   const [sortOrder, setSortOrder] = useState<IdeaSortOrder>('recent');
@@ -102,7 +106,19 @@ const BrowseScreen: React.FC<Props> = ({ navigation }) => {
             onPress={() => navigation.navigate('IdeaDetail', { ideaId: item.id })}
           />
         )}
-        ListEmptyComponent={<Text style={styles.empty}>No ideas found.</Text>}
+        ListEmptyComponent={
+          isLoadingIdeas ? (
+            <View style={styles.emptyBox}>
+              <ActivityIndicator size="large" color="#c07000" />
+              <Text style={styles.empty}>Loading from Internet Archive…</Text>
+            </View>
+          ) : (
+            <View style={styles.emptyBox}>
+              <Text style={styles.empty}>No ideas available yet.</Text>
+              <Text style={styles.emptySub}>Data will be loaded from the halfbakery.com Internet Archive.</Text>
+            </View>
+          )
+        }
       />
     </View>
   );
@@ -114,6 +130,8 @@ const styles = StyleSheet.create({
   catPill: { backgroundColor: '#e0d8c8', borderRadius: 16, paddingHorizontal: 12, paddingVertical: 6, marginRight: 8 },
   catPillSelected: { backgroundColor: '#c07000' },
   catPillText: { color: '#4a3000', fontSize: 14 },
+  emptyBox: { alignItems: 'center', paddingTop: 40 },
+  emptySub: { fontSize: 13, color: '#aaa', textAlign: 'center', paddingHorizontal: 24, marginTop: 6 },
   catPillTextSelected: { color: '#fff', fontWeight: '600' },
   subRow: { paddingHorizontal: 12, paddingBottom: 4 },
   subPill: { backgroundColor: '#f0e8d8', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4, marginRight: 6, borderWidth: 1, borderColor: '#c8b880' },

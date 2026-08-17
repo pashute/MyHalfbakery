@@ -1,10 +1,16 @@
-import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+// Filename: AppContext.tsx
+// Version: 0.2.0
+// Global app state: auth, ideas (loaded from Internet Archive), voting, comments
+
+import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import { User, Idea, Feeling, IdeaLabel, Comment } from '../types';
-import { USERS, IDEAS as INITIAL_IDEAS } from '../data/mockData';
+import { USERS } from '../data/mockData';
+import { fetchIdeasFromArchive } from '../services/archiveService';
 
 interface AppContextValue {
   currentUser: User | null;
   isAuthenticated: boolean;
+  isLoadingIdeas: boolean;
   users: User[];
   ideas: Idea[];
   login: (user: User) => void;
@@ -22,7 +28,17 @@ const AppContext = createContext<AppContextValue | undefined>(undefined);
 export const AppProvider = ({ children }: { children: ReactNode }) => {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [users, setUsers] = useState<User[]>(USERS);
-  const [ideas, setIdeas] = useState<Idea[]>(INITIAL_IDEAS);
+  const [ideas, setIdeas] = useState<Idea[]>([]);
+  const [isLoadingIdeas, setIsLoadingIdeas] = useState(true);
+
+  // Load ideas from Internet Archive on startup
+  useEffect(() => {
+    setIsLoadingIdeas(true);
+    fetchIdeasFromArchive()
+      .then((fetched) => setIdeas(fetched))
+      .catch(() => setIdeas([]))
+      .finally(() => setIsLoadingIdeas(false));
+  }, []);
 
   const login = useCallback((user: User) => setCurrentUser(user), []);
   const logout = useCallback(() => setCurrentUser(null), []);
@@ -109,6 +125,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       value={{
         currentUser,
         isAuthenticated: currentUser !== null,
+        isLoadingIdeas,
         users,
         ideas,
         login,
