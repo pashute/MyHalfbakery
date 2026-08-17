@@ -1,0 +1,12 @@
+{
+  "enabledPlugins": {
+    "expo@claude-plugins-official": true
+  },
+  "permissions": {
+    "allow": [
+      "PowerShell(& \"c:\\dev\\myProjects\\MyHalfbakery\\dev\\testing\\beep.ps1\")",
+      "PowerShell(& \"c:\\dev\\myProjects\\MyHalfbakery\\dev\\testing\\callme.ps1\")",
+      "PowerShell(& \"c:\\dev\\myProjects\\MyHalfbakery\\dev\\testing\\warn.ps1\")"
+    ]
+  }
+}
